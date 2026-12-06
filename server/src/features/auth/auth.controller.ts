@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { compareSync } from "bcryptjs";
-import { LoginInput } from "../../../../shared/auth.schema.js";
+import { LoginInput } from "../../../../shared/auth/auth.schema.js";
 import { UserModel } from "./auth.model.js";
 import { generatorJWT } from "./generatorJWT.js";
 import { HttpError } from "../../middlewares/errors/HttpError.js";

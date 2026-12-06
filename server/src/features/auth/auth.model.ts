@@ -1,5 +1,5 @@
 import { Schema, model } from "mongoose";
-import { User } from "../../../../shared/auth.schema.js";
+import { User } from "../../../../shared/auth/auth.schema.js";
 
 export type UserMongo = Omit<User, "_id"> & { passwordHash: string };
 
