@@ -1,6 +1,7 @@
+// No verificado por humano
 import { z } from "zod";
 import { auditableSchema } from "../common/auditable.schema.js";
-import { nameSchema, objectIdSchema } from "../common/common.schema.js";
+import { nameSchema, objectIdSchema, versionSchema } from "../common/common.schema.js";
 
 export const deckSchema = z
     .object({
@@ -11,13 +12,15 @@ export const deckSchema = z
     })
     .extend(auditableSchema.shape);
 
-export const createDeckInputSchema = deckSchema.pick({
+export const deckInputSchema = deckSchema.pick({
     name: true,
     subject: true,
     unit: true
 });
 
-export const updateDeckInputSchema = createDeckInputSchema.partial();
+export const deckUpdateSchema = deckInputSchema.extend({
+    __v: versionSchema
+});
 
 export const getDecksQuerySchema = deckSchema
     .pick({
@@ -27,6 +30,7 @@ export const getDecksQuerySchema = deckSchema
     .partial();
 
 export type Deck = z.infer<typeof deckSchema>;
-export type CreateDeckInput = z.infer<typeof createDeckInputSchema>;
-export type UpdateDeckInput = z.infer<typeof updateDeckInputSchema>;
+export type DeckApi = Deck & { __v: number };
+export type DeckInput = z.infer<typeof deckInputSchema>;
+export type DeckUpdate = z.infer<typeof deckUpdateSchema>;
 export type GetDecksQuery = z.infer<typeof getDecksQuerySchema>;

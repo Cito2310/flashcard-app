@@ -1,4 +1,3 @@
-// No verificado por humano
 import { DeckModel } from "./deck.model.js";
 import { HttpError } from "../../middlewares/errors/HttpError.js";
 

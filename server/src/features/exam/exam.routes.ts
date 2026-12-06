@@ -1,26 +1,21 @@
-// No verificado por humano
 import { Router } from "express";
 import { validate } from "../../middlewares/validate.js";
 import { validateJWT } from "../../middlewares/validateJWT.js";
+import { examInputSchema, examUpdateSchema } from "../../../../shared/flashcard/exam.schema.js";
 import { idParamsSchema } from "../../../../shared/common/common.schema.js";
-import { createExamInputSchema, updateExamInputSchema } from "../../../../shared/flashcard/exam.schema.js";
 import { createExam, deleteExam, getExam, getExams, updateExam } from "./exam.controller.js";
-import { getExamProgress, getExamSession } from "../examProgress/examProgress.controller.js";
+import { getExamProgress } from "../examProgress/examProgress.controller.js";
 
 export const examRoutes = Router();
 
-examRoutes.use(validateJWT);
+examRoutes.get("/", validateJWT, getExams);
 
-examRoutes.get("/", getExams);
+examRoutes.get("/:id", validateJWT, validate({ params: idParamsSchema }), getExam);
 
-examRoutes.get("/:id", validate({ params: idParamsSchema }), getExam);
+examRoutes.get("/:id/progress", validateJWT, validate({ params: idParamsSchema }), getExamProgress);
 
-examRoutes.get("/:id/progress", validate({ params: idParamsSchema }), getExamProgress);
+examRoutes.post("/", validateJWT, validate({ body: examInputSchema }), createExam);
 
-examRoutes.get("/:id/session", validate({ params: idParamsSchema }), getExamSession);
+examRoutes.put("/:id", validateJWT, validate({ params: idParamsSchema, body: examUpdateSchema }), updateExam);
 
-examRoutes.post("/", validate({ body: createExamInputSchema }), createExam);
-
-examRoutes.patch("/:id", validate({ params: idParamsSchema, body: updateExamInputSchema }), updateExam);
-
-examRoutes.delete("/:id", validate({ params: idParamsSchema }), deleteExam);
+examRoutes.delete("/:id", validateJWT, validate({ params: idParamsSchema }), deleteExam);

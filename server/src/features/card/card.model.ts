@@ -1,4 +1,3 @@
-// No verificado por humano
 import { Schema, model } from "mongoose";
 import { CARD_TYPES, Card } from "../../../../shared/flashcard/card.schema.js";
 import { ToMongo } from "../../types/toMongo.js";

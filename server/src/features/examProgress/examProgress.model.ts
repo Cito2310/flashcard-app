@@ -10,7 +10,7 @@ const examProgressSchema = new Schema<ExamProgressMongo>({
     cardId: { type: Schema.Types.ObjectId, ref: "Card", required: true },
     introduced: { type: Date, default: null },
     step: { type: Number, default: 0, min: 0 },
-    dueDate: { type: Date, default: null },
+    dueSession: { type: Number, default: null, min: 1 },
     timesSeen: { type: Number, default: 0, min: 0 },
     lapses: { type: Number, default: 0, min: 0 },
     weak: { type: Boolean, default: false }

@@ -1,6 +1,7 @@
+// No verificado por humano
 import { z } from "zod";
 import { auditableSchema } from "../common/auditable.schema.js";
-import { objectIdSchema } from "../common/common.schema.js";
+import { objectIdSchema, versionSchema } from "../common/common.schema.js";
 
 export const CARD_TYPES = ["basic", "demonstration", "exercise"] as const;
 
@@ -21,7 +22,7 @@ export const cardSchema = z
     })
     .extend(auditableSchema.shape);
 
-export const createCardInputSchema = cardSchema
+export const cardInputSchema = cardSchema
     .pick({
         deckId: true,
         front: true,
@@ -34,17 +35,11 @@ export const createCardInputSchema = cardSchema
         tags: z.array(tagSchema).max(20).default([])
     });
 
-export const updateCardInputSchema = cardSchema
-    .pick({
-        deckId: true,
-        front: true,
-        back: true,
-        type: true,
-        tags: true,
-        imageUrl: true,
-        latex: true
-    })
-    .partial();
+export const cardUpdateSchema = cardInputSchema.extend({
+    type: cardTypeSchema,
+    tags: z.array(tagSchema).max(20),
+    __v: versionSchema
+});
 
 export const getCardsQuerySchema = z
     .object({
@@ -56,6 +51,7 @@ export const getCardsQuerySchema = z
 
 export type CardType = z.infer<typeof cardTypeSchema>;
 export type Card = z.infer<typeof cardSchema>;
-export type CreateCardInput = z.infer<typeof createCardInputSchema>;
-export type UpdateCardInput = z.infer<typeof updateCardInputSchema>;
+export type CardApi = Card & { __v: number };
+export type CardInput = z.infer<typeof cardInputSchema>;
+export type CardUpdate = z.infer<typeof cardUpdateSchema>;
 export type GetCardsQuery = z.infer<typeof getCardsQuerySchema>;

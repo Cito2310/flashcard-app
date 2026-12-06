@@ -1,4 +1,3 @@
-// No verificado por humano
 import { Schema, model } from "mongoose";
 import { Deck } from "../../../../shared/flashcard/deck.schema.js";
 import { ToMongo } from "../../types/toMongo.js";

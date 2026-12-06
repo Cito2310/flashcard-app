@@ -1,4 +1,3 @@
-// No verificado por humano
 import { ExamModel } from "./exam.model.js";
 import { HttpError } from "../../middlewares/errors/HttpError.js";
 
