@@ -1,0 +1,30 @@
+import express from "express";
+import cors from "cors";
+import { env } from "./config/env.js";
+import { connectDB } from "./config/connectDB.js";
+import { authRoutes } from "./features/auth/auth.routes.js";
+import { notFound } from "./middlewares/notFound.js";
+import { errorHandler } from "./middlewares/errors/errorHandler.js";
+
+const app = express();
+
+app.use(cors({ origin: env.corsOrigin }));
+app.use(express.json());
+
+app.get("/", (_req, res) => {
+    res.send("OK");
+});
+
+app.use("/api/auth", authRoutes);
+
+app.use(notFound);
+app.use(errorHandler);
+
+const startServer = async (): Promise<void> => {
+    await connectDB();
+    app.listen(env.port, () => {
+        console.log(`Server running at http://localhost:${env.port}`);
+    });
+};
+
+startServer();
