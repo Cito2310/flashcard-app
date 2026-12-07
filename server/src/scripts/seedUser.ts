@@ -1,4 +1,3 @@
-// No verificado por humano
 import mongoose from "mongoose";
 import { genSaltSync, hashSync } from "bcryptjs";
 import { connectDB } from "../config/connectDB.js";

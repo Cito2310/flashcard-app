@@ -1,8 +1,7 @@
-// No verificado por humano
 import jwt from "jsonwebtoken";
 import { NextFunction, Request, Response } from "express";
 import { env } from "../config/env.js";
-import { HttpError } from "./errors/HttpError.js";
+import { HttpError } from "./errorHandler.js";
 import { UserModel } from "../features/auth/auth.model.js";
 
 interface TokenPayload {

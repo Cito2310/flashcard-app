@@ -20,22 +20,16 @@ export const userSchema = z
     })
     .extend(auditableSchema.shape);
 
-export const registerUserInputSchema = userSchema
-    .pick({
-        username: true,
-        name: true
-    })
-    .extend({
-        password: passwordSchema
-    });
+export const registerUserInputSchema = z.object({
+    username: usernameSchema,
+    name: nameSchema,
+    password: passwordSchema
+});
 
-export const loginInputSchema = userSchema
-    .pick({
-        username: true
-    })
-    .extend({
-        password: z.string().min(1)
-    });
+export const loginInputSchema = z.object({
+    username: usernameSchema,
+    password: z.string().min(1)
+});
 
 export type User = z.infer<typeof userSchema>;
 export type RegisterUserInput = z.infer<typeof registerUserInputSchema>;

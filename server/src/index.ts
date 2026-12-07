@@ -1,16 +1,9 @@
-// No verificado por humano
 import express from "express";
 import cors from "cors";
 import { env } from "./config/env.js";
 import { connectDB } from "./config/connectDB.js";
 import { authRoutes } from "./features/auth/auth.routes.js";
-import { deckRoutes } from "./features/deck/deck.routes.js";
-import { cardRoutes } from "./features/card/card.routes.js";
-import { examRoutes } from "./features/exam/exam.routes.js";
-import { reviewRoutes } from "./features/review/review.routes.js";
-import { sessionRoutes } from "./features/session/session.routes.js";
-import { notFound } from "./middlewares/notFound.js";
-import { errorHandler } from "./middlewares/errors/errorHandler.js";
+import { errorHandler, notFound } from "./middlewares/errorHandler.js";
 
 const app = express();
 
@@ -22,11 +15,6 @@ app.get("/", (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
-app.use("/api/decks", deckRoutes);
-app.use("/api/cards", cardRoutes);
-app.use("/api/exams", examRoutes);
-app.use("/api/reviews", reviewRoutes);
-app.use("/api/sessions", sessionRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

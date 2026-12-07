@@ -4,3 +4,4 @@ dist/
 .env
 server_VIEW/
 shared_VIEW/
+*.tsbuildinfo
