@@ -4,6 +4,7 @@ import { DeckModel } from "./deck.model.js";
 import { CardModel } from "../card/card.model.js";
 import { ExamModel } from "../exam/exam.model.js";
 import { ExamProgressModel } from "../examProgress/examProgress.model.js";
+import { ReviewModel } from "../review/review.model.js";
 import { HttpError } from "../../middlewares/errorHandler.js";
 
 export const getDecks = async (req: Request, res: Response) => {
@@ -35,6 +36,7 @@ export const deleteDeck = async (req: Request<{ id: string }>, res: Response) =>
     const cardIds = await CardModel.find({ deckId: id }).distinct("_id");
 
     await ExamProgressModel.deleteMany({ cardId: { $in: cardIds } });
+    await ReviewModel.deleteMany({ cardId: { $in: cardIds } });
     await CardModel.deleteMany({ deckId: id });
     await ExamModel.updateMany({ deckIds: id }, { $pull: { deckIds: id } });
 

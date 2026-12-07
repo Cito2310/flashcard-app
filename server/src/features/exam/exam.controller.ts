@@ -3,6 +3,7 @@ import { CreateExamInput, ExamQuery, UpdateExamInput } from "../../../../shared/
 import { ExamModel } from "./exam.model.js";
 import { SessionModel } from "../session/session.model.js";
 import { ExamProgressModel } from "../examProgress/examProgress.model.js";
+import { ReviewModel } from "../review/review.model.js";
 import { assertDecksExist } from "../deck/helpers/assertDecksExist.js";
 import { createProgressForExam } from "../examProgress/helpers/createProgressForExam.js";
 import { syncExamProgress } from "../examProgress/helpers/syncExamProgress.js";
@@ -60,6 +61,7 @@ export const deleteExam = async (req: Request<{ id: string }>, res: Response) =>
 
     await SessionModel.deleteMany({ examId: id });
     await ExamProgressModel.deleteMany({ examId: id });
+    await ReviewModel.deleteMany({ examId: id });
 
     res.status(200).json(exam);
 };

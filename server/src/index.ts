@@ -8,6 +8,7 @@ import { cardRoutes } from "./features/card/card.routes.js";
 import { examRoutes } from "./features/exam/exam.routes.js";
 import { sessionRoutes } from "./features/session/session.routes.js";
 import { examProgressRoutes } from "./features/examProgress/examProgress.routes.js";
+import { reviewRoutes } from "./features/review/review.routes.js";
 import { errorHandler, notFound } from "./middlewares/errorHandler.js";
 
 const app = express();
@@ -25,6 +26,7 @@ app.use("/api/cards", cardRoutes);
 app.use("/api/exams", examRoutes);
 app.use("/api/sessions", sessionRoutes);
 app.use("/api/exam-progress", examProgressRoutes);
+app.use("/api/reviews", reviewRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

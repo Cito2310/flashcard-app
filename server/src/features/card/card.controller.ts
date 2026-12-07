@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import { CardQuery, CreateCardInput, UpdateCardInput } from "../../../../shared/flashcard/card.schema.js";
 import { CardModel } from "./card.model.js";
 import { ExamProgressModel } from "../examProgress/examProgress.model.js";
+import { ReviewModel } from "../review/review.model.js";
 import { assertDecksExist } from "../deck/helpers/assertDecksExist.js";
 import { createProgressForCard } from "../examProgress/helpers/createProgressForCard.js";
 import { syncCardProgress } from "../examProgress/helpers/syncCardProgress.js";
@@ -49,6 +50,7 @@ export const deleteCard = async (req: Request<{ id: string }>, res: Response) =>
     if (!card) throw new HttpError(404, "Card not found");
 
     await ExamProgressModel.deleteMany({ cardId: id });
+    await ReviewModel.deleteMany({ cardId: id });
 
     res.status(200).json(card);
 };
