@@ -16,20 +16,6 @@ export const examProgressSchema = z
     })
     .extend(auditableSchema.shape);
 
-export const createExamProgressInputSchema = examProgressSchema
-    .pick({
-        examId: true,
-        cardId: true
-    })
-    .transform((input) => ({
-        ...input,
-        step: 0,
-        dueSession: 0,
-        timesSeen: 0,
-        lapses: 0,
-        weak: false
-    }));
-
 export const updateExamProgressInputSchema = examProgressSchema
     .pick({
         introducedSession: true,
@@ -41,7 +27,17 @@ export const updateExamProgressInputSchema = examProgressSchema
     })
     .partial();
 
+export const examProgressQuerySchema = examProgressSchema
+    .pick({
+        _id: true,
+        examId: true,
+        cardId: true
+    })
+    .extend({
+        weak: z.stringbool()
+    })
+    .partial();
+
 export type ExamProgress = z.infer<typeof examProgressSchema>;
-export type CreateExamProgressInput = z.input<typeof createExamProgressInputSchema>;
-export type CreateExamProgress = z.output<typeof createExamProgressInputSchema>;
 export type UpdateExamProgressInput = z.infer<typeof updateExamProgressInputSchema>;
+export type ExamProgressQuery = z.infer<typeof examProgressQuerySchema>;

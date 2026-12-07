@@ -3,6 +3,7 @@ import { CreateDeckInput, DeckQuery, UpdateDeckInput } from "../../../../shared/
 import { DeckModel } from "./deck.model.js";
 import { CardModel } from "../card/card.model.js";
 import { ExamModel } from "../exam/exam.model.js";
+import { ExamProgressModel } from "../examProgress/examProgress.model.js";
 import { HttpError } from "../../middlewares/errorHandler.js";
 
 export const getDecks = async (req: Request, res: Response) => {
@@ -31,6 +32,9 @@ export const deleteDeck = async (req: Request<{ id: string }>, res: Response) =>
     const deck = await DeckModel.findByIdAndDelete(id);
     if (!deck) throw new HttpError(404, "Deck not found");
 
+    const cardIds = await CardModel.find({ deckId: id }).distinct("_id");
+
+    await ExamProgressModel.deleteMany({ cardId: { $in: cardIds } });
     await CardModel.deleteMany({ deckId: id });
     await ExamModel.updateMany({ deckIds: id }, { $pull: { deckIds: id } });
 
