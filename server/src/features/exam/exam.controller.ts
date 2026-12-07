@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
 import { CreateExamInput, ExamQuery, UpdateExamInput } from "../../../../shared/flashcard/exam.schema.js";
 import { ExamModel } from "./exam.model.js";
+import { SessionModel } from "../session/session.model.js";
 import { assertDecksExist } from "../deck/helpers/assertDecksExist.js";
 import { HttpError } from "../../middlewares/errorHandler.js";
 
@@ -33,8 +34,12 @@ export const updateExam = async (req: Request<{ id: string }>, res: Response) =>
 };
 
 export const deleteExam = async (req: Request<{ id: string }>, res: Response) => {
-    const exam = await ExamModel.findByIdAndDelete(req.params.id);
+    const { id } = req.params;
+
+    const exam = await ExamModel.findByIdAndDelete(id);
     if (!exam) throw new HttpError(404, "Exam not found");
+
+    await SessionModel.deleteMany({ examId: id });
 
     res.status(200).json(exam);
 };
