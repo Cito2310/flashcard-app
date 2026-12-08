@@ -1,4 +1,3 @@
-// No verificado por humano
 import { Navigate } from "react-router";
 import { useLoginForm } from "../hooks/useLoginForm";
 
@@ -10,7 +9,7 @@ export const LoginPage = () => {
 
     return (
         <div className="flex min-h-screen items-center justify-center p-4">
-            <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 rounded-xl bg-white p-6 shadow">
+            <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow">
                 <h1 className="text-center text-2xl font-semibold">Iniciar sesión</h1>
                 <label className="block space-y-1">
                     <span className="text-sm font-medium">Usuario</span>
