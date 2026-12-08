@@ -30,7 +30,7 @@ client.interceptors.response.use(
 );
 
 export const http = {
-    get: async <T>(path: string) => (await client.get<T>(path)).data,
+    get: async <T>(path: string, params?: Record<string, string>) => (await client.get<T>(path, { params })).data,
     post: async <T>(path: string, body: unknown) => (await client.post<T>(path, body)).data,
     patch: async <T>(path: string, body: unknown) => (await client.patch<T>(path, body)).data,
     delete: async <T>(path: string) => (await client.delete<T>(path)).data

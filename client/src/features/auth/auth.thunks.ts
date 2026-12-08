@@ -1,7 +1,12 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { authApi } from "./auth.api";
+import { http } from "../../api/httpClient";
 import { tokenStorage } from "./tokenStorage";
 import type { AuthUser, LoginInput, LoginResponse } from "./auth.types";
+
+const authApi = {
+    login: (input: LoginInput) => http.post<LoginResponse>("/auth/login", input),
+    me: () => http.get<AuthUser>("/auth/me")
+};
 
 const toMessage = (error: unknown) => (error instanceof Error ? error.message : "Unexpected error");
 

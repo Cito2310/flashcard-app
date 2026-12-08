@@ -1,10 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { authReducer, logout } from "../features/auth/auth.slice";
+import { decksReducer } from "../features/decks/decks.slice";
+import { cardsReducer } from "../features/cards/cards.slice";
 import { setUnauthorizedHandler } from "../api/httpClient";
 
 export const store = configureStore({
     reducer: {
-        auth: authReducer
+        auth: authReducer,
+        decks: decksReducer,
+        cards: cardsReducer
     }
 });
 
