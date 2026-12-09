@@ -1,4 +1,3 @@
-// No verificado por humano
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "../../../app/hooks";
 import { fetchMe } from "../auth.thunks";

@@ -1,21 +1,39 @@
 import type { ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
+import type { ContextMenuItem } from "../../../components/ui/contextMenu/contextMenu.types";
 import { StatusText } from "../../../components/ui/StatusText";
+import { ContextMenu } from "../../../components/ui/contextMenu/ContextMenu";
+import { useDeckContextMenu } from "../hooks/useDeckContextMenu";
 import { useDeckSidebar } from "../hooks/useDeckSidebar";
 import { DeckSidebarItem } from "./DeckSidebarItem";
+import { CreateDeckModal } from "./CreateDeckModal";
+import { DeleteDeckModal } from "./DeleteDeckModal";
 
 type DeckSidebarSectionProps = {
     renderDeckContent: (deckId: string, isOpen: boolean) => ReactNode;
+    extraDeckMenuItems: (deckId: string) => ContextMenuItem[];
 };
 
-export const DeckSidebarSection = ({ renderDeckContent }: DeckSidebarSectionProps) => {
+export const DeckSidebarSection = ({ renderDeckContent, extraDeckMenuItems }: DeckSidebarSectionProps) => {
     const { decks, isLoading, error, isSectionOpen, toggleSection, isDeckOpen, toggleDeck } = useDeckSidebar();
+    const {
+        menu,
+        menuItems,
+        closeMenu,
+        openSectionMenu,
+        openDeckMenu,
+        isDeckMenuOpen,
+        deckModal,
+        closeDeckModal
+    } = useDeckContextMenu(extraDeckMenuItems);
+    const deckToDelete = deckModal?.type === "delete" ? decks.find((deck) => deck._id === deckModal.deckId) : undefined;
 
     return (
         <section className="p-2">
             <button
                 type="button"
                 onClick={toggleSection}
+                onContextMenu={openSectionMenu}
                 aria-expanded={isSectionOpen}
                 className="group flex w-full items-center gap-1 rounded-md px-1.5 py-1 text-left text-xs font-semibold uppercase tracking-wide text-slate-500"
             >
@@ -38,6 +56,8 @@ export const DeckSidebarSection = ({ renderDeckContent }: DeckSidebarSectionProp
                                 deck={deck}
                                 isOpen={isDeckOpen(deck._id)}
                                 onToggle={() => toggleDeck(deck._id)}
+                                onContextMenu={(event) => openDeckMenu(event, deck._id)}
+                                isHighlighted={isDeckMenuOpen(deck._id)}
                             >
                                 {renderDeckContent(deck._id, isDeckOpen(deck._id))}
                             </DeckSidebarItem>
@@ -45,6 +65,9 @@ export const DeckSidebarSection = ({ renderDeckContent }: DeckSidebarSectionProp
                     </div>
                 </div>
             </div>
+            {menu && <ContextMenu x={menu.x} y={menu.y} items={menuItems} onClose={closeMenu} />}
+            {deckModal?.type === "create" && <CreateDeckModal onClose={closeDeckModal} />}
+            {deckToDelete && <DeleteDeckModal deck={deckToDelete} onClose={closeDeckModal} />}
         </section>
     );
 };

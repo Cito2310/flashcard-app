@@ -18,3 +18,5 @@ export const parseErrorMessage = (data: unknown) => {
     if (body.errors?.length) return body.errors.map((error) => error.message).join(", ");
     return "Unexpected error";
 };
+
+export const toErrorMessage = (error: unknown) => (error instanceof Error ? error.message : "Unexpected error");

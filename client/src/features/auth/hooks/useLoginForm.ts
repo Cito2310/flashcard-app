@@ -1,41 +1,32 @@
-// No verificado por humano
-import { useState, type FormEvent } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router";
 import { loginInputSchema } from "../../../../../shared/auth/auth.schema";
 import { useAppDispatch, useAppSelector } from "../../../app/hooks";
 import { login } from "../auth.thunks";
-import { selectIsAuthenticated, selectLoginError, selectLoginStatus } from "../auth.slice";
+import { selectIsAuthenticated } from "../auth.slice";
+import type { LoginInput } from "../auth.types";
 
 export const useLoginForm = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const isAuthenticated = useAppSelector(selectIsAuthenticated);
-    const loginStatus = useAppSelector(selectLoginStatus);
-    const loginError = useAppSelector(selectLoginError);
-    const [username, setUsername] = useState("");
-    const [password, setPassword] = useState("");
-    const [validationError, setValidationError] = useState<string | null>(null);
+    const form = useForm<LoginInput>({
+        resolver: zodResolver(loginInputSchema),
+        defaultValues: { username: "", password: "" }
+    });
 
-    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-        event.preventDefault();
-        const parsed = loginInputSchema.safeParse({ username, password });
-        if (!parsed.success) {
-            setValidationError(parsed.error.issues[0]?.message ?? "Invalid data");
-            return;
-        }
-        setValidationError(null);
-        const result = await dispatch(login(parsed.data));
+    const handleSubmit = form.handleSubmit(async (values) => {
+        const result = await dispatch(login(values));
         if (login.fulfilled.match(result)) navigate("/", { replace: true });
-    };
+        else form.setError("root", { message: result.payload ?? "Unexpected error" });
+    });
 
     return {
-        username,
-        password,
-        setUsername,
-        setPassword,
-        handleSubmit,
+        register: form.register,
+        errors: form.formState.errors,
+        isSubmitting: form.formState.isSubmitting,
         isAuthenticated,
-        isLoading: loginStatus === "loading",
-        error: validationError ?? loginError
+        handleSubmit
     };
 };

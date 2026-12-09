@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { fetchDecks } from "./decks.thunks";
+import { createDeck, deleteDeck, fetchDecks } from "./decks.thunks";
 import type { DecksState } from "./decks.types";
 
 const initialState: DecksState = {
@@ -25,6 +25,12 @@ const decksSlice = createSlice({
             .addCase(fetchDecks.rejected, (state, action) => {
                 state.status = "failed";
                 state.error = action.payload ?? "Unexpected error";
+            })
+            .addCase(createDeck.fulfilled, (state, action) => {
+                state.items.push(action.payload);
+            })
+            .addCase(deleteDeck.fulfilled, (state, action) => {
+                state.items = state.items.filter((deck) => deck._id !== action.payload);
             });
     },
     selectors: {

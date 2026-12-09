@@ -1,4 +1,3 @@
-// No verificado por humano
 import { LogOut } from "lucide-react";
 import { useUserHeader } from "../hooks/useUserHeader";
 

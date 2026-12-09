@@ -1,4 +1,3 @@
-// No verificado por humano
 import { Navigate, Outlet } from "react-router";
 import { useAuthSession } from "../hooks/useAuthSession";
 
