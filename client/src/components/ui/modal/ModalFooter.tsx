@@ -19,7 +19,7 @@ export const ModalFooter = ({
         <button
             type="button"
             onClick={onCancel}
-            className="rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-black/5"
+            className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-black/5"
         >
             Cancelar
         </button>
@@ -27,7 +27,7 @@ export const ModalFooter = ({
             type={onConfirm ? "button" : "submit"}
             onClick={onConfirm}
             disabled={isPending}
-            className={`rounded-lg px-4 py-2 text-sm font-medium text-white disabled:opacity-60 ${variant === "danger" ? "bg-red-600 hover:bg-red-700" : "bg-primary hover:bg-primary/90"}`}
+            className={`rounded-md px-3 py-1.5 text-sm font-medium text-white disabled:opacity-60 ${variant === "danger" ? "bg-red-600 hover:bg-red-700" : "bg-primary hover:bg-primary/90"}`}
         >
             {isPending ? pendingLabel : confirmLabel}
         </button>

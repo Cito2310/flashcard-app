@@ -29,7 +29,7 @@ export const ContextMenu = ({ x, y, items, onClose }: ContextMenuProps) => {
                         onClick();
                         onClose();
                     }}
-                    className={`flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm ${variant === "danger" ? "text-red-600 hover:bg-red-50" : "text-slate-700 hover:bg-black/5"}`}
+                    className={`flex w-full cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm ${variant === "danger" ? "text-red-600 hover:bg-red-50" : "text-slate-700 hover:bg-black/5"}`}
                 >
                     {Icon && <Icon className="size-4 shrink-0" />}
                     {label}

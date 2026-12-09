@@ -4,3 +4,10 @@
 @theme {
     --color-primary: #137C5D;
 }
+
+@layer base {
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+}

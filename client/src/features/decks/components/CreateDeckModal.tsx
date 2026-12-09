@@ -17,13 +17,27 @@ type CreateDeckModalProps = {
 };
 
 export const CreateDeckModal = ({ onClose }: CreateDeckModalProps) => {
-    const { register, control, errors, isSubmitting, handleSubmit } = useCreateDeckForm(onClose);
+    const { register, control, errors, isSubmitting, handleSubmit, subjectSuggestions, unitSuggestions, selectSuggestion } =
+        useCreateDeckForm(onClose);
 
     return (
         <Modal title="Añadir mazo" onClose={onClose}>
             <form onSubmit={handleSubmit} className="space-y-4">
-                <TextField label="Materia" autoFocus error={errors.subject?.message} {...register("subject")} />
-                <TextField label="Unidad" error={errors.unit?.message} {...register("unit")} />
+                <TextField
+                    label="Materia"
+                    autoFocus
+                    suggestions={subjectSuggestions}
+                    onSuggestionSelect={selectSuggestion("subject")}
+                    error={errors.subject?.message}
+                    {...register("subject")}
+                />
+                <TextField
+                    label="Unidad"
+                    suggestions={unitSuggestions}
+                    onSuggestionSelect={selectSuggestion("unit")}
+                    error={errors.unit?.message}
+                    {...register("unit")}
+                />
                 <Controller
                     control={control}
                     name="type"

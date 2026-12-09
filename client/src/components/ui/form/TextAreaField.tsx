@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { FieldError } from "./FieldError";
+import { FieldLabel } from "./FieldLabel";
 import { fieldClass } from "./fieldClass";
 
 type TextAreaFieldProps = ComponentProps<"textarea"> & {
@@ -9,8 +10,8 @@ type TextAreaFieldProps = ComponentProps<"textarea"> & {
 
 export const TextAreaField = ({ label, error, className = "", rows = 4, ...textareaProps }: TextAreaFieldProps) => (
     <label className="block space-y-1">
-        <span className="text-sm font-medium">{label}</span>
-        <textarea rows={rows} {...textareaProps} className={`${fieldClass} resize-y ${className}`} />
+        <FieldLabel>{label}</FieldLabel>
+        <textarea rows={rows} {...textareaProps} className={`${fieldClass} resize-y [scrollbar-width:thin] ${className}`} />
         <FieldError message={error} />
     </label>
 );
